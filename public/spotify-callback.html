@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spotify bağlanıyor… — Jam</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body { display: grid; place-items: center; height: 100vh; text-align: center; padding: 24px; }
+    .box { max-width: 420px; }
+    .box p { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="brand">jam<span>.</span></div>
+    <h2 id="msg">Spotify bağlanıyor…</h2>
+    <p id="detail"></p>
+    <a id="back" class="btn" href="/" hidden>Odaya dön</a>
+  </div>
+  <script type="module">
+    import { completeLogin } from '/js/spotify.js';
+    try {
+      const returnTo = await completeLogin(location.href);
+      document.getElementById('msg').textContent = 'Spotify bağlandı ✓';
+      location.replace(returnTo);
+    } catch (e) {
+      document.getElementById('msg').textContent = 'Spotify bağlanamadı';
+      document.getElementById('detail').textContent = e.message;
+      document.getElementById('back').hidden = false;
+    }
+  </script>
+</body>
+</html>

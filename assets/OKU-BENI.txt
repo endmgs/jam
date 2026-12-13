@@ -1,0 +1,43 @@
+JAM — birlikte, tam senkron müzik dinleme
+==========================================
+
+KURULUM GEREKMEZ. Sadece Jam.exe'yi çalıştır.
+
+1) Jam.exe'ye çift tıkla.
+   - Windows "Bilinmeyen yayımcı" uyarısı verirse: "Ek bilgi" > "Yine de çalıştır".
+   - Güvenlik duvarı sorarsa "Özel ağlar"a izin ver (aynı Wi-Fi'daki
+     arkadaşların bağlanabilmesi için gerekli).
+
+2) Tarayıcı otomatik açılır. Adını yaz, "Yeni oda oluştur"a bas.
+
+3) Arkadaşlarını davet et:
+   - Siyah pencerede yazan "Aynı ağdakiler: http://192.168.x.x:3000"
+     adresini aynı Wi-Fi'daki arkadaşlarına gönder (telefon da olur),
+   - ya da odadaki oda koduna tıklayıp davet bağlantısını kopyala.
+
+4) Şarkı dosyalarını (MP3, M4A, FLAC, WAV, OGG...) pencereye sürükle bırak.
+   Şarkılar doğrudan cihazlar arasında (P2P) paylaşılır.
+
+Programı kapatmak için siyah pencereyi kapatman yeterli.
+Oda, programı çalıştıran bilgisayar açık olduğu sürece yaşar.
+
+SPOTIFY İLE DİNLEMEK
+Kuyruğa Spotify şarkıları da eklenebilir. Herkesin Spotify Premium'u olmalı.
+Oda sahibi bir kez kurulum yapar: Jam > Ayarlar > Spotify > "Kurulum"
+bölümündeki 5 adımı izle (Spotify geliştirici uygulaması oluşturma).
+Spotify kuralı gereği en fazla 5 kişi birlikte dinleyebilir.
+Sonra herkes Ayarlar > "Spotify'a bağlan" der ve şarkıyı nerede
+çalacağını seçer: bu tarayıcıda (en iyi senkron) ya da kendi Spotify
+uygulamasında (telefon için).
+
+FARKLI EVLERDEN BAĞLANMAK
+Varsayılan olarak sadece aynı ağdakiler katılabilir. İnternet üzerinden
+için bir tünel kullan, örneğin:
+    cloudflared tunnel --url http://localhost:3000
+ve verdiği https://... adresini arkadaşlarınla paylaş.
+
+İPUÇLARI
+- Bluetooth kulaklıkta ses geride kalıyorsa: Ayarlar > Ses gecikmesi
+  telafisi'ni sağa kaydır (genelde 150-250 ms).
+- Kişiler sekmesinde herkesin senkron sapmasını canlı görebilirsin.
+- Farklı port: Jam.exe 8080  (komut satırından)

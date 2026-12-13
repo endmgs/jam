@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Derleme çıktıları (paketle.bat üretir; exe GitHub Releases'e konur)
+build/
+dist/
+*.spec
+
+# Önizleme dosyası
+assets/jam-preview.png
+
+# Sistem
+.DS_Store
+Thumbs.db
